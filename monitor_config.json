@@ -1,4 +1,8 @@
 {
   "bbc_enabled": false,
-  "daily_status_hour_jst": 20
+  "daily_status_hour_jst": 20,
+  "daily_status_weekdays_jst": [
+    0,
+    3
+  ]
 }

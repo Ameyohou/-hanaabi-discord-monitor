@@ -53,3 +53,19 @@ class DailyStatusTests(unittest.TestCase):
         sent=[];send_daily(NOW,Store(healthy()),report,sent.append);self.assertEqual(len(sent),1)
     def test_bad_timestamp(self):
         state=healthy();state['last_success']='broken';self.assertIn('判定できません',render(state,NOW))
+
+    def test_only_monday_thursday_evening_jst(self):
+        # 2026-11-30 is Monday. Convert the whole week from JST to UTC.
+        jst=dt.timezone(dt.timedelta(hours=9))
+        for weekday in range(7):
+            now=dt.datetime(2026,11,30,20,17,tzinfo=jst)+dt.timedelta(days=weekday)
+            sent=[]
+            result=send_daily(now.astimezone(dt.timezone.utc),Store(healthy()),Store(),sent.append,weekdays=[0,3])
+            self.assertEqual(result,'sent' if weekday in (0,3) else 'not_due')
+            self.assertEqual(len(sent),1 if weekday in (0,3) else 0)
+    def test_weekday_uses_jst_not_utc(self):
+        # Sunday UTC -> Monday JST; Thursday UTC -> Friday JST.
+        for value,expected in [('2026-11-29T15:01:00+00:00','sent'),('2026-12-03T15:01:00+00:00','not_due')]:
+            sent=[]
+            result=send_daily(dt.datetime.fromisoformat(value),Store(healthy()),Store(),sent.append,hour=0,weekdays=[0,3])
+            self.assertEqual(result,expected)

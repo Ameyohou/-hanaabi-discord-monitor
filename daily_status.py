@@ -1,4 +1,4 @@
-"""One honest daily status message after 20:00 JST, using the existing trigger."""
+"""Scheduled health status messages on configured JST weekdays after 20:00."""
 import datetime as dt
 import json
 from pathlib import Path
@@ -20,7 +20,7 @@ def render(state, now):
                    and not state.get('pending') and not state.get('provider_blocked')
                    and state.get('failures', 0) == 0)
         label = '✅ 南陽醸造の監視：正常稼働' if healthy else '⚠️ 南陽醸造の監視：要確認'
-        text = (label + '\n日次確認: ' + now.astimezone(JST).strftime('%Y/%m/%d %H:%M JST')
+        text = (label + '\n定期確認: ' + now.astimezone(JST).strftime('%Y/%m/%d %H:%M JST')
                 + '\n最終確認成功: ' + local(state.get('last_success')) + ' JST'
                 + '\n最終試行: ' + local(state.get('last_run')) + ' JST'
                 + '\n連続失敗: ' + str(state.get('failures', 0)) + '回'
@@ -38,8 +38,11 @@ def render(state, now):
         return '⚠️ 南陽醸造の監視：状態を判定できません。記録の形式を確認してください。'
 
 
-def send_daily(now, state_store, report_store, send, hour=20):
-    if now.astimezone(JST).hour < hour:
+def send_daily(now, state_store, report_store, send, hour=20, weekdays=None):
+    local_now = now.astimezone(JST)
+    if weekdays is not None and local_now.weekday() not in weekdays:
+        return 'not_due'
+    if local_now.hour < hour:
         return 'not_due'
     day = now.astimezone(JST).date().isoformat()
     report = report_store.read() or {}
@@ -77,7 +80,8 @@ def main():
         print(render(make_store('state/state.json').read() or {}, now))
         return 0
     result = send_daily(now, make_store('state/state.json'), make_store('state/daily-status.json'),
-                        lambda text: discord(text, os.environ), config['daily_status_hour_jst'])
+                        lambda text: discord(text, os.environ), config['daily_status_hour_jst'],
+                        weekdays=config.get('daily_status_weekdays_jst', [0, 3]))
     record_summary('daily_status', {'status': result})
     print('Daily status:', result)
     return 0
