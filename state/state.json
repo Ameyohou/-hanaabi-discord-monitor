@@ -7,17 +7,13 @@
   "last_error": null,
   "last_fetch_success": "2026-12-11T17:47:27.068172+00:00",
   "last_result": {
-    "already_seen": 381,
-    "by_type": {
-      "FEED": 381,
-      "REELS": 0
-    },
-    "fetched": 381,
+    "already_seen": 0,
+    "fetched": 0,
     "sent": 0,
-    "status": "success",
+    "status": "fetching",
     "target": "南陽醸造"
   },
-  "last_run": "2026-12-11T17:47:22.164175+00:00",
+  "last_run": "2026-12-11T18:17:19.982072+00:00",
   "last_success": "2026-12-11T17:47:27.068820+00:00",
   "pending": null,
   "seen": [
