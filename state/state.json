@@ -5,16 +5,20 @@
   "initialized": true,
   "last_discord_message_id": "1580770457613897762",
   "last_error": null,
-  "last_fetch_success": "2026-12-14T07:47:26.064108+00:00",
+  "last_fetch_success": "2026-12-14T08:17:28.574572+00:00",
   "last_result": {
-    "already_seen": 0,
-    "fetched": 0,
+    "already_seen": 381,
+    "by_type": {
+      "FEED": 381,
+      "REELS": 0
+    },
+    "fetched": 381,
     "sent": 0,
-    "status": "fetching",
+    "status": "success",
     "target": "南陽醸造"
   },
   "last_run": "2026-12-14T08:17:25.096908+00:00",
-  "last_success": "2026-12-14T07:47:26.065313+00:00",
+  "last_success": "2026-12-14T08:17:28.575365+00:00",
   "pending": null,
   "seen": [
     "18001482514520621",
