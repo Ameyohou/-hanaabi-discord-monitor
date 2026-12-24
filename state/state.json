@@ -5,17 +5,23 @@
   "initialized": true,
   "last_discord_message_id": "1583306887674204251",
   "last_error": null,
-  "last_fetch_success": "2026-12-24T05:17:28.071227+00:00",
+  "last_fetch_success": "2026-12-24T05:47:26.374003+00:00",
   "last_result": {
-    "already_seen": 0,
-    "fetched": 0,
+    "already_seen": 385,
+    "by_type": {
+      "FEED": 386,
+      "REELS": 0
+    },
+    "fetched": 386,
     "sent": 0,
-    "status": "fetching",
+    "status": "delivery_in_progress",
     "target": "南陽醸造"
   },
   "last_run": "2026-12-24T05:47:23.370677+00:00",
   "last_success": "2026-12-24T05:17:28.072138+00:00",
-  "pending": null,
+  "pending": "18134202298847678",
+  "pending_since": "2026-12-24T05:47:23.370677+00:00",
+  "pending_url": "https://www.instagram.com/p/DhUb0CrPPpQ/",
   "seen": [
     "18001482514520621",
     "17988644209627002",
